@@ -20,3 +20,12 @@ WITH plays_with_total AS (
 SELECT DISTINCT song_id, user_id, total_duration
 FROM plays_with_total
 ORDER BY song_id, user_id;
+
+with total_song as(
+    select
+        p.song_id,
+        p.user_id ,
+        sum(p.play_duration ) over (partition by p.song_id order by p.user_id ) as total
+    from plays p
+    where p.song_id  = 2
+) select * from total_song
