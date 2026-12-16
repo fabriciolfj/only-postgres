@@ -83,3 +83,8 @@ where jsonb_path_exists(pizza,
 select count(*) from order_items
 where jsonb_path_exists(pizza,
                         '$ ? (@.type == "custom")');
+
+select count(*) from  order_items
+where jsonb_path_exists(pizza,
+                        '$ ? ($.type == "custom") .toppings.cheese[*].parmesan ? (@ == "extra")'
+      )
