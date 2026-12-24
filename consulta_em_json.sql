@@ -88,3 +88,6 @@ select count(*) from  order_items
 where jsonb_path_exists(pizza,
                         '$ ? ($.type == "custom") .toppings.cheese[*].parmesan ? (@ == "extra")'
       )
+
+
+    {"size": "extra_large", "type": "pepperoni", "crust": "gluten_free", "sauce": "marinara", "toppings": {"meats": [{"salami": "regular"}], "cheese": [{"mozzarella": "regular"}]}}
